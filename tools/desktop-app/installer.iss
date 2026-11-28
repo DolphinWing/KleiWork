@@ -5,6 +5,7 @@
 ;   /DOutputDir=<path to build\installer>
 ;   /DIconFile=<path to src\main\resources\nisbet_ponder.ico>
 ; Optional:
+;   /DAppName=OniTranslator
 ;   /DHasZhTwLang (defined when compiler:Languages\ChineseTraditional.isl exists)
 
 #ifndef AppVersion
@@ -18,6 +19,9 @@
 #endif
 #ifndef IconFile
   #error IconFile must be defined via /DIconFile=...
+#endif
+#ifndef AppName
+  #define AppName "OniTranslator"
 #endif
 #ifndef AppPublisher
   #define AppPublisher "DolphinWing"
@@ -33,27 +37,27 @@
 ; NOTE: AppId must remain unchanged across future Inno Setup releases so upgrades overwrite cleanly.
 ; Note that WiX (packageExe) and Inno Setup use different installer engines and cannot upgrade each other.
 AppId={{f33ea1be-e738-43e0-9918-9360b0620fc0}
-AppName=OniTranslator
+AppName={#AppName}
 AppVersion={#AppVersion}
-AppVerName=OniTranslator {#AppVersion}
+AppVerName={#AppName} {#AppVersion}
 AppPublisher={#AppPublisher}
 AppCopyright={#AppCopyright}
 VersionInfoVersion={#AppVersion}
 VersionInfoProductVersion={#AppVersion}
-VersionInfoProductName=OniTranslator
+VersionInfoProductName={#AppName}
 VersionInfoCompany={#AppPublisher}
 VersionInfoDescription={#AppDescription} Setup
 VersionInfoCopyright={#AppCopyright}
-DefaultDirName={autopf}\OniTranslator
-DefaultGroupName=OniTranslator
+DefaultDirName={autopf}\{#AppName}
+DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 ; Per-user non-UAC install (%LOCALAPPDATA%\Programs\OniTranslator)
 PrivilegesRequired=lowest
 OutputDir={#OutputDir}
-OutputBaseFilename=OniTranslator-Setup-{#AppVersion}
+OutputBaseFilename={#AppName}-Setup-{#AppVersion}
 SetupIconFile={#IconFile}
-UninstallDisplayIcon={app}\OniTranslator.exe
-UninstallDisplayName=OniTranslator
+UninstallDisplayIcon={app}\{#AppName}.exe
+UninstallDisplayName={#AppName}
 Compression=lzma2/ultra64
 SolidCompression=yes
 LZMAUseSeparateProcess=yes
@@ -85,7 +89,7 @@ Type: filesandordirs; Name: "{app}\runtime"
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\OniTranslator"; Filename: "{app}\OniTranslator.exe"; WorkingDir: "{app}"
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\{#AppName}.exe"; WorkingDir: "{app}"
 
 [Run]
-Filename: "{app}\OniTranslator.exe"; Description: "{cm:LaunchProgram,OniTranslator}"; Flags: nowait postinstall skipifsilent unchecked
+Filename: "{app}\{#AppName}.exe"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent unchecked

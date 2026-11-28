@@ -369,9 +369,9 @@ Step 4 完成 [`BrigetteDeskDrawer`](src/main/kotlin/dolphin/desktop/apps/onitra
 
 為避免 Compose `packageReleaseExe` 未配置 ProGuard 規則造成 `opencc4j` 等反射路徑崩潰，並取得完整的安裝流程掌控度與較小體積，Windows 正式安裝檔統一由 Gradle Task `packageInnoSetup` 產出：
 
-* **兩段式管線 (`build.gradle.kts` + `installer.iss`)**：
-  1. `packageInnoSetup` 先相依執行 Compose `createDistributable`，產出免混淆之 App Image（`build/compose/binaries/main/app/OniTranslator`），並強制檢驗 `OniTranslator.exe` 存在且 `runtime/release` 已納入 `java.net.http`。
-  2. 自動探測本機 `ISCC.exe`（順序：`-PisccPath` $\rightarrow$ `ISCC_PATH` 環境變數 $\rightarrow$ `PATH` $\rightarrow$ 標準 Inno Setup 6 安裝目錄），傳入 [`gradle.properties`](gradle.properties) 的 `releaseAppVersion` 編譯 [`installer.iss`](installer.iss)，於 `build/installer/` 產出 `OniTranslator-Setup-<version>.exe` 並計算檔案大小與 SHA-256。
+* **兩段式管線 ([`PackageInnoSetupTask.kt`](buildSrc/src/main/kotlin/PackageInnoSetupTask.kt) + [`build.gradle.kts`](build.gradle.kts) + [`installer.iss`](installer.iss))**：
+  1. 打包任務 [`PackageInnoSetupTask`](buildSrc/src/main/kotlin/PackageInnoSetupTask.kt) 獨立於 `buildSrc/`，由 [`build.gradle.kts`](build.gradle.kts) 註冊 `packageInnoSetup` 並傳入參數化之 `appInfoName`（`appName`）、[`gradle.properties`](gradle.properties) 的 `releaseAppVersion`，以及 Publisher／Description／Copyright 中繼資料；`packageInnoSetup` 先相依執行 Compose `createDistributable`，產出免混淆之 App Image（`build/compose/binaries/main/app/<appInfoName>`），並強制檢驗 `<appInfoName>.exe` 存在且 `runtime/release` 已納入 `java.net.http`。
+  2. 自動探測本機 `ISCC.exe`（順序：`-PisccPath` $\rightarrow$ `ISCC_PATH` 環境變數 $\rightarrow$ `PATH` $\rightarrow$ 標準 Inno Setup 6 安裝目錄），傳入上述 `AppName`、`AppVersion` 與中繼資料編譯 [`installer.iss`](installer.iss)，於 `build/installer/` 產出 `<appInfoName>-Setup-<version>.exe` 並計算檔案大小與 SHA-256。
 * **安裝策略與圖示沿用**：
   * 採用 `PrivilegesRequired=lowest`（純個人使用者免 UAC 安裝至 `%LOCALAPPDATA%\Programs\OniTranslator`）、繁體中文優先／英文備援、僅建立開始功能表捷徑（不建桌面捷徑）、安裝完成提供「立即啟動」選項（預設不勾選）。
   * 安裝檔、執行檔與控制台反安裝列表皆沿用 [`src/main/resources/nisbet_ponder.ico`](src/main/resources/nisbet_ponder.ico)。
@@ -404,7 +404,8 @@ src/main/kotlin/dolphin/desktop/apps/onitranslator/
 ├── widget/       # 共用 UI 元件
 └── generated/    # Compose Resources 自動生成的代碼
 
-installer.iss     # Inno Setup 6 Windows 安裝腳本
+buildSrc/src/main/kotlin/PackageInnoSetupTask.kt   # 獨立 Windows Inno Setup 打包任務
+installer.iss                                      # Inno Setup 6 Windows 安裝腳本
 ```
 
 ---
