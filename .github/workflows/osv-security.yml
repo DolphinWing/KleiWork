@@ -6,7 +6,7 @@ on:
     - cron: '0 20 * * 4'
   workflow_dispatch:
   push:
-    branches: [ "main" ]
+    branches: [ "master" ]
     paths:
       - 'tools/desktop-app/gradle/**'
       - 'tools/desktop-app/build.gradle.kts'
@@ -23,14 +23,15 @@ jobs:
     permissions:
       security-events: write
       contents: read
+      actions: read
 
     steps:
-    - uses: actions/checkout@v6
+    - uses: actions/checkout@v7
 
-    - name: Set up JDK 17
+    - name: Set up JDK 21
       uses: actions/setup-java@v6
       with:
-        java-version: '17'
+        java-version: '21'
         distribution: 'temurin'
 
     - name: Setup Gradle
@@ -39,7 +40,7 @@ jobs:
     - name: Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: Generate Dependency Locks (Release Runtime Only)
+    - name: Generate Dependency Locks (Runtime Only)
       run: |
         cat > /tmp/deps-lock.init.gradle << 'EOF'
         allprojects {
@@ -57,19 +58,46 @@ jobs:
 
     - name: Install and Run OSV-Scanner CLI
       id: osv_scan
-      continue-on-error: true
       run: |
         curl -sSfL \
           https://github.com/google/osv-scanner/releases/latest/download/osv-scanner_linux_amd64 \
           -o osv-scanner
         chmod +x osv-scanner
+
+        SCAN_EXIT=0
         ./osv-scanner --lockfile=gradle.lockfile \
           --format=sarif \
-          --output-file=results.sarif
-        ls -lh results.sarif
+          --output-file=results.sarif || SCAN_EXIT=$?
+        ./osv-scanner --lockfile=gradle.lockfile \
+          --format=markdown \
+          --output-file=results.md || true
+
+        ls -lh results.sarif || true
+
+        {
+          echo '### OSV Security Audit (`tools/desktop-app`)'
+          if [ -s results.md ]; then
+            cat results.md
+          elif [ "${SCAN_EXIT}" -eq 0 ]; then
+            echo "No vulnerabilities found in \`tools/desktop-app/gradle.lockfile\`."
+          else
+            echo "OSV-Scanner exited with code ${SCAN_EXIT}."
+          fi
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        if [ -s results.md ]; then
+          cat results.md
+        fi
+
+        # Treat exit 0 (clean) and 1 (vulnerabilities found, reported via SARIF) as non-failing;
+        # still fail the step on other non-zero exit codes (CLI/network/parse errors).
+        if [ "${SCAN_EXIT}" -ne 0 ] && [ "${SCAN_EXIT}" -ne 1 ]; then
+          exit "${SCAN_EXIT}"
+        fi
 
     - name: Upload SARIF to GitHub Security Tab
       if: always() && hashFiles('tools/desktop-app/results.sarif') != ''
       uses: github/codeql-action/upload-sarif@v4
       with:
         sarif_file: tools/desktop-app/results.sarif
+        category: osv-scanner-desktop-app
