@@ -400,7 +400,7 @@ src/main/kotlin/dolphin/desktop/apps/onitranslator/
 ├── app/          # 應用程式入口與全域 UI (Main, App, TopBar, BottomBar)
 ├── model/        # 核心邏輯與資料模型 (ViewModel, PoHelper, PoEntry, GlossaryBank, GlossarySensor, TagSensor, LinguisticRules, PromptComposer, GeminiClient)
 ├── ui/           # 主要 UI 畫面 (EntryBrowser, EntryEditor, ConfigScreen, NisbetPeek, BrigetteDesk, DiagnosticVisualTransformation)
-├── theme/        # Material 3 主題設定
+├── theme/        # Material 3 主題設定 (Color, Theme, Type: OniTypography / OniMonoTypography, ThemePreview)
 ├── widget/       # 共用 UI 元件
 └── generated/    # Compose Resources 自動生成的代碼
 

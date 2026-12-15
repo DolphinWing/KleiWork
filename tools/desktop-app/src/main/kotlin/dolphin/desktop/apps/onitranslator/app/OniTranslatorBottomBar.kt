@@ -33,6 +33,7 @@ import dolphin.desktop.apps.onitranslator.generated.resources.status_loading
 import dolphin.desktop.apps.onitranslator.model.AppState
 import dolphin.desktop.apps.onitranslator.model.EntryTagType
 import dolphin.desktop.apps.onitranslator.model.GeminiSessionStats
+import dolphin.desktop.apps.onitranslator.theme.OniMonoTypography
 import dolphin.desktop.apps.onitranslator.theme.OniTranslatorTheme
 import dolphin.desktop.apps.onitranslator.widget.EntryTagChip
 import org.jetbrains.compose.resources.stringResource
@@ -54,8 +55,7 @@ fun OniTranslatorBottomBar(state: AppState, modifier: Modifier = Modifier) {
 
     Surface(
         modifier = modifier,
-        color = BottomAppBarDefaults.containerColor,
-        tonalElevation = BottomAppBarDefaults.ContainerElevation,
+        color = MaterialTheme.colorScheme.surfaceContainer,
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
@@ -106,8 +106,7 @@ fun OniTranslatorBottomBar(state: AppState, modifier: Modifier = Modifier) {
                             aiStats.requestCount,
                             aiStats.totalTokens,
                         ),
-                        style = MaterialTheme.typography.bodySmall,
-                        fontFamily = FontFamily.Monospace,
+                        style = OniMonoTypography.tagChip,
                         color = MaterialTheme.colorScheme.primary,
                     )
                 }

@@ -81,6 +81,7 @@ import dolphin.desktop.apps.onitranslator.model.EditorData
 import dolphin.desktop.apps.onitranslator.model.EntryFilterMode
 import dolphin.desktop.apps.onitranslator.model.EntryTagType
 import dolphin.desktop.apps.onitranslator.model.PoEntry
+import dolphin.desktop.apps.onitranslator.theme.OniMonoTypography
 import dolphin.desktop.apps.onitranslator.theme.OniTranslatorTheme
 import dolphin.desktop.apps.onitranslator.widget.EntryTagChip
 import org.jetbrains.compose.resources.painterResource
@@ -96,7 +97,7 @@ fun EntryBrowser(
 ) {
     val list = state.filteredList
 
-    Surface(modifier = modifier, color = MaterialTheme.colorScheme.background) {
+    Surface(modifier = modifier, color = MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(modifier = Modifier.fillMaxSize()) {
             EntryFilterBar(
                 filterMode = state.filterMode,
@@ -321,7 +322,10 @@ private fun EntryItemView(
             contentColor = MaterialTheme.colorScheme.onSurface
         )
     } else {
-        CardDefaults.outlinedCardColors()
+        CardDefaults.outlinedCardColors(
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+            contentColor = MaterialTheme.colorScheme.onSurface
+        )
     }
 
     OutlinedCard(
@@ -339,12 +343,11 @@ private fun EntryItemView(
             ) {
                 Text(
                     text = data.target.key(),
-                    style = MaterialTheme.typography.labelSmall,
+                    style = OniMonoTypography.tagChip,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    fontFamily = FontFamily.Monospace,
                 )
 
                 if (data.target.newly && !isSearchMode) {

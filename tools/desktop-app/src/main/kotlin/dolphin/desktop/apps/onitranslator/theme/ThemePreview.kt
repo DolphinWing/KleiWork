@@ -1,5 +1,6 @@
 package dolphin.desktop.apps.onitranslator.theme
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,9 +13,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -61,7 +65,7 @@ fun ThemePreview(modifier: Modifier = Modifier) {
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(4.dp))
 
             // Color Chips for better visualization
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -85,6 +89,78 @@ fun ThemePreview(modifier: Modifier = Modifier) {
                     MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError,
                     MaterialTheme.colorScheme.errorContainer, MaterialTheme.colorScheme.onErrorContainer
                 )
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // Surface Tonal Elevation Hierarchy
+            Text(
+                text = "Surface Tonal Hierarchy",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                SurfaceChip("Lowest", MaterialTheme.colorScheme.surfaceContainerLowest)
+                SurfaceChip("Low", MaterialTheme.colorScheme.surfaceContainerLow)
+                SurfaceChip("Base", MaterialTheme.colorScheme.surfaceContainer)
+                SurfaceChip("High", MaterialTheme.colorScheme.surfaceContainerHigh)
+                SurfaceChip("Highest", MaterialTheme.colorScheme.surfaceContainerHighest)
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            // Typography & Mono Samples
+            Text(
+                text = "Typography & Mono Samples",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    text = "titleMedium: STRINGS.BUILDINGS.PREFABS.DOOR.NAME",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = "bodyLarge: 氣動門 (Pneumatic Door) 可讓複製人通行並維持氣體流通。",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = "bodyMedium: 參考譯文與說明文字，確保中英文混排與行高閱讀舒適度。",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(
+                        text = "labelMedium",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Text(
+                        text = "<link=\"BUILDING_DOOR\">",
+                        style = OniMonoTypography.tagChip,
+                        color = MaterialTheme.colorScheme.secondary
+                    )
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = MaterialTheme.shapes.extraSmall,
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                    ) {
+                        Text(
+                            text = "Ctrl+Shift+S",
+                            style = OniMonoTypography.shortcutBadge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                    }
+                }
             }
         }
     }
@@ -120,18 +196,50 @@ private fun ColorChip(label: String, color: Color, onColor: Color) {
     }
 }
 
+@Composable
+private fun SurfaceChip(label: String, color: Color) {
+    Surface(
+        modifier = Modifier.size(width = 72.dp, height = 40.dp),
+        color = color,
+        shape = MaterialTheme.shapes.small,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Box(contentAlignment = Alignment.Center) {
+            Text(
+                text = label,
+                color = MaterialTheme.colorScheme.onSurface,
+                style = MaterialTheme.typography.labelSmall
+            )
+        }
+    }
+}
+
 @Preview
 @Composable
-fun PreviewThemes() {
-    Column(modifier = Modifier.fillMaxSize()) {
+fun PreviewThemesLight() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
         // Light Theme Preview
         OniTranslatorTheme(darkTheme = false) {
-            ThemePreview(modifier = Modifier.weight(1f))
+            ThemePreview()
         }
+    }
+}
 
+@Preview
+@Composable
+fun PreviewThemesDark() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
         // Dark Theme Preview
         OniTranslatorTheme(darkTheme = true) {
-            ThemePreview(modifier = Modifier.weight(1f))
+            ThemePreview()
         }
     }
 }
