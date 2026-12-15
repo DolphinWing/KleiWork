@@ -412,7 +412,7 @@ installer.iss                                      # Inno Setup 6 Windows 安裝
 
 ## 6. 快捷鍵系統 (Keyboard Shortcuts)
 
-快捷鍵定義集中於 `model/OniShortcuts.kt`，統一驅動 `OniTranslatorApp` 的 `onPreviewKeyEvent`、`TooltipIconButton`、`MoreActionsMenu` 與 `ShortcutsDialog`。
+快捷鍵定義集中於 `model/OniShortcuts.kt`，統一驅動 `OniTranslatorApp` 的 `onPreviewKeyEvent`、`TooltipIconButton`、`MoreActionsMenu` 與 `ShortcutsDialog`。文件同步策略已調整為由 `OniShortcutsTest` 直接驗證下方標記區塊與 `OniShortcuts.renderMarkdownTable()` 一致（取代原規劃的 `buildSrc` Gradle 寫檔任務，避免不必要的建置耦合）。
 
 <!-- SHORTCUTS_TABLE_START -->
 | 作用域 | 快捷鍵 | 對應行為 | 備註 |
