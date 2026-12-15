@@ -119,9 +119,22 @@ class OniTranslatorViewModel(appVersion: String, private val debugMode: Boolean)
                 is AppEvent.Config.FetchGeminiModels -> fetchGeminiModels(event.apiKey)
 
                 // Editor
-                is AppEvent.Editor.Select -> onSelectEditorEntry(event.entry)
+                is AppEvent.Editor.Select -> {
+                    updateUiState { it.copy(isPeeking = false) }
+                    onSelectEditorEntry(event.entry)
+                }
                 is AppEvent.Editor.Save -> edit(event.entry.key, event.newText)
                 is AppEvent.Editor.SmartCopyError -> SnackbarManager.showMessage(event.message)
+                is AppEvent.Editor.SetPeeking -> updateUiState { ui ->
+                    ui.copy(
+                        isPeeking = event.peeking,
+                        brigetteDesk = if (event.peeking && ui.brigetteDesk.visible) {
+                            ui.brigetteDesk.copy(visible = false, isLoading = false)
+                        } else {
+                            ui.brigetteDesk
+                        }
+                    )
+                }
 
                 // Glossary
                 is AppEvent.Glossary.ApplyCanonical -> {
@@ -188,6 +201,10 @@ class OniTranslatorViewModel(appVersion: String, private val debugMode: Boolean)
                 if (count > 0) {
                     updateUiState { it.copy(dialogState = OniDialogState.JumpDialog(totalCount = count)) }
                 }
+            }
+
+            is AppEvent.Ui.ShowShortcutsDialog -> {
+                updateUiState { it.copy(dialogState = OniDialogState.ShortcutsDialog) }
             }
 
             is AppEvent.Ui.ShowExitConfirmDialog -> {
@@ -966,8 +983,8 @@ class OniTranslatorViewModel(appVersion: String, private val debugMode: Boolean)
             EntryFilterMode.All -> all
         }
 
-        // 2. If search is active with a query, perform compound/orthogonal filtering
-        if (sState.isActive && sState.text.isNotBlank()) {
+        // 2. If search has a query, perform compound/orthogonal filtering
+        if (sState.text.isNotBlank()) {
             val query = sState.text
             val cleanQuery = query.normalizeTextForSearch()
             val normalizedKeyQuery = query.normalizeKeyForSearch()
@@ -994,7 +1011,9 @@ class OniTranslatorViewModel(appVersion: String, private val debugMode: Boolean)
 
     private suspend fun search(text: String) =
         withContext(Dispatchers.IO) {
-            updateUiState { it.copy(searchState = it.searchState.copy(text = text)) }
+            updateUiState {
+                it.copy(searchState = it.searchState.copy(text = text, isActive = text.isNotBlank()))
+            }
             refreshFilter()
         }
 

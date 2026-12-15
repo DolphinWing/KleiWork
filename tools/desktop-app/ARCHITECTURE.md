@@ -398,8 +398,8 @@ Step 4 完成 [`BrigetteDeskDrawer`](src/main/kotlin/dolphin/desktop/apps/onitra
 ```text
 src/main/kotlin/dolphin/desktop/apps/onitranslator/
 ├── app/          # 應用程式入口與全域 UI (Main, App, TopBar, BottomBar)
-├── model/        # 核心邏輯與資料模型 (ViewModel, PoHelper, PoEntry, GlossaryBank, GlossarySensor, TagSensor, LinguisticRules, PromptComposer, GeminiClient)
-├── ui/           # 主要 UI 畫面 (EntryBrowser, EntryEditor, ConfigScreen, NisbetPeek, BrigetteDesk, DiagnosticVisualTransformation)
+├── model/        # 核心邏輯與資料模型 (ViewModel, PoHelper, PoEntry, GlossaryBank, GlossarySensor, TagSensor, LinguisticRules, PromptComposer, GeminiClient, OniShortcuts)
+├── ui/           # 主要 UI 畫面 (EntryBrowser, EntryEditor, ConfigScreen, NisbetPeek, BrigetteDesk, ShortcutsDialog, DiagnosticVisualTransformation)
 ├── theme/        # Material 3 主題設定 (Color, Theme, Type: OniTypography / OniMonoTypography, ThemePreview)
 ├── widget/       # 共用 UI 元件
 └── generated/    # Compose Resources 自動生成的代碼
@@ -410,7 +410,27 @@ installer.iss                                      # Inno Setup 6 Windows 安裝
 
 ---
 
-## 6. 未來擴充指引
+## 6. 快捷鍵系統 (Keyboard Shortcuts)
+
+快捷鍵定義集中於 `model/OniShortcuts.kt`，統一驅動 `OniTranslatorApp` 的 `onPreviewKeyEvent`、`TooltipIconButton`、`MoreActionsMenu` 與 `ShortcutsDialog`。
+
+<!-- SHORTCUTS_TABLE_START -->
+| 作用域 | 快捷鍵 | 對應行為 | 備註 |
+| :--- | :--- | :--- | :--- |
+| Global | `Ctrl+F` | 聚焦 TopBar 搜尋框 | 全選既有搜尋字詞方便直接覆寫 |
+| Global | `Esc` | 依焦點與疊層優先級逐層退出 | Dialog → Drawer/Peek → 搜尋框 |
+| Global | `Ctrl+S` | 儲存草稿 (`AppEvent.File.SaveDraft`) | 避免誤觸直接覆寫正式 `strings.po` |
+| Global | `Ctrl+Shift+S` | 正式存檔 (`AppEvent.File.Save(false)`) | 寫入正式檔需雙修飾鍵防護 |
+| Global | `Ctrl+J` | 開啟跳轉條目對話框 (`ShowJumpDialog`) | 搭配現有 Jump Dialog |
+| Global | `F1` / `Ctrl+/` | 開啟「快捷鍵一覽」對話框 | 隨時查閱所有快捷鍵 |
+| Browser | `Alt+Up` / `Alt+Down` | 手動切換上一筆／下一筆條目 | 不與編輯框內上下游標移動衝突 |
+| Editor | `Ctrl+B` | 開啟／切換 BrigetteDesk 面板 | 僅在有選中條目時生效 |
+| Editor | `Ctrl+P` | 切換 NisbetPeek 預覽面板 | 僅在當前條目支援 Peek 時生效 |
+<!-- SHORTCUTS_TABLE_END -->
+
+---
+
+## 7. 未來擴充指引
 
 *   **文件同步 (Critical)**：任何涉及架構調整、邏輯變更或新功能實作，**必須同步更新本文件**。
 *   **自動備份建議**：若未來需實作版本回溯，可考慮在手動儲存草稿時產生 `.po.bak` 檔案。

@@ -177,4 +177,20 @@
     <string name="content_description_clear">清除</string>
     <string name="content_description_more_actions">更多選項</string>
     <string name="content_description_open_file_chooser">開啟檔案選擇器</string>
+    <!-- Shortcuts -->
+    <string name="menu_keyboard_shortcuts">快捷鍵一覽</string>
+    <string name="shortcuts_dialog_title">快捷鍵一覽</string>
+    <string name="shortcuts_group_global">全域與檔案</string>
+    <string name="shortcuts_group_browser">瀏覽導航</string>
+    <string name="shortcuts_group_editor">編輯器與輔助</string>
+    <string name="shortcut_search_focus">聚焦搜尋框</string>
+    <string name="shortcut_escape">逐層退出疊層或清除搜尋</string>
+    <string name="shortcut_save_draft">儲存草稿</string>
+    <string name="shortcut_save_file">正式存檔</string>
+    <string name="shortcut_jump_to_index">跳轉至指定條目</string>
+    <string name="shortcut_open_shortcuts">開啟「快捷鍵一覽」</string>
+    <string name="shortcut_nav_prev_next">切換上一筆／下一筆條目</string>
+    <string name="shortcut_toggle_brigette">開啟／切換 BrigetteDesk</string>
+    <string name="shortcut_toggle_peek">切換 NisbetPeek 預覽</string>
+    <string name="button_search_all">搜尋全部</string>
 </resources>

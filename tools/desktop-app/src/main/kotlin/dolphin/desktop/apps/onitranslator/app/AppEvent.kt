@@ -77,6 +77,9 @@ sealed interface AppEvent {
 
         // Smart Copy from AI
         data class SmartCopyError(val message: String) : Editor
+
+        // Toggle or set NisbetPeek preview panel visibility
+        data class SetPeeking(val peeking: Boolean) : Editor
     }
 
     /**
@@ -94,6 +97,7 @@ sealed interface AppEvent {
         object ShowDebugSaveDialog : Ui
         object ShowLogWindow : Ui
         object ShowJumpDialog : Ui
+        object ShowShortcutsDialog : Ui
         object ShowExitConfirmDialog : Ui
         object DismissDialog : Ui
         data class ChangeTheme(val dark: Boolean) : Ui

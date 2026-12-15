@@ -40,11 +40,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
@@ -67,10 +69,12 @@ import dolphin.desktop.apps.onitranslator.model.AppState
 import dolphin.desktop.apps.onitranslator.model.LogEntry
 import dolphin.desktop.apps.onitranslator.model.LogType
 import dolphin.desktop.apps.onitranslator.model.OniDialogState
+import dolphin.desktop.apps.onitranslator.model.OniShortcuts
 import dolphin.desktop.apps.onitranslator.theme.OniTranslatorTheme
 import dolphin.desktop.apps.onitranslator.ui.ConfigDialogContent
 import dolphin.desktop.apps.onitranslator.ui.EntryBrowser
 import dolphin.desktop.apps.onitranslator.ui.EntryEditor
+import dolphin.desktop.apps.onitranslator.ui.ShortcutsDialog
 import dolphin.desktop.apps.onitranslator.widget.OniSnackbarHost
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
@@ -87,14 +91,118 @@ fun OniTranslatorApp(
     val isDark = state.uiState.darkTheme ?: isSystemInDarkTheme()
     val listState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
+    val searchFocusRequester = remember { FocusRequester() }
+    var isSearchFocused by remember { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
 
     OniTranslatorTheme(darkTheme = isDark) {
         val snackbarHostState = remember { SnackbarHostState() }
 
-        Box(modifier = Modifier.fillMaxSize().nestedScroll(scrollBehavior.nestedScrollConnection)) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .nestedScroll(scrollBehavior.nestedScrollConnection)
+                .onPreviewKeyEvent { keyEvent ->
+                    // Dialog isolation: when any modal dialog is open, only Esc is handled
+                    if (state.uiState.dialogState != null) {
+                        if (OniShortcuts.Escape.matches(keyEvent)) {
+                            onEvent(AppEvent.Ui.DismissDialog)
+                            true
+                        } else {
+                            false
+                        }
+                    } else when {
+                        OniShortcuts.Escape.matches(keyEvent) -> {
+                            when {
+                                state.uiState.brigetteDesk.visible -> {
+                                    onEvent(AppEvent.Brigette.Dismiss)
+                                    true
+                                }
+                                state.uiState.isPeeking -> {
+                                    onEvent(AppEvent.Editor.SetPeeking(false))
+                                    true
+                                }
+                                isSearchFocused -> {
+                                    if (state.uiState.searchState.text.isNotEmpty()) {
+                                        onEvent(AppEvent.Search.TextChange(""))
+                                    } else {
+                                        focusManager.clearFocus()
+                                    }
+                                    true
+                                }
+                                else -> false
+                            }
+                        }
+                        OniShortcuts.SearchFocus.matches(keyEvent) -> {
+                            searchFocusRequester.requestFocus()
+                            true
+                        }
+                        OniShortcuts.SaveFile.matches(keyEvent) -> {
+                            onEvent(AppEvent.File.Save(false))
+                            true
+                        }
+                        OniShortcuts.SaveDraft.matches(keyEvent) -> {
+                            onEvent(AppEvent.File.SaveDraft)
+                            true
+                        }
+                        OniShortcuts.JumpToIndex.matches(keyEvent) -> {
+                            onEvent(AppEvent.Ui.ShowJumpDialog)
+                            true
+                        }
+                        OniShortcuts.OpenShortcuts.matches(keyEvent) -> {
+                            onEvent(AppEvent.Ui.ShowShortcutsDialog)
+                            true
+                        }
+                        OniShortcuts.NavPrevNext.matches(keyEvent) -> {
+                            val list = state.filteredList
+                            if (list.isEmpty()) {
+                                false
+                            } else {
+                                val currentKey = state.uiState.editorData?.target?.key
+                                val currentIndex = list.indexOfFirst { it.target.key == currentKey }
+                                val nextIndex = when {
+                                    keyEvent.key == Key.DirectionUp && currentIndex > 0 -> currentIndex - 1
+                                    keyEvent.key == Key.DirectionDown && currentIndex in 0 until list.lastIndex -> currentIndex + 1
+                                    currentIndex == -1 -> 0
+                                    else -> currentIndex
+                                }
+                                if (nextIndex != currentIndex) {
+                                    coroutineScope.launch { listState.animateScrollToItem(nextIndex) }
+                                    onEvent(AppEvent.Editor.Select(list[nextIndex].target))
+                                }
+                                true
+                            }
+                        }
+                        OniShortcuts.ToggleBrigette.matches(keyEvent) -> {
+                            val entry = state.uiState.editorData
+                            if (entry != null) {
+                                if (state.uiState.brigetteDesk.visible) {
+                                    onEvent(AppEvent.Brigette.Dismiss)
+                                } else {
+                                    onEvent(AppEvent.Brigette.Open(entry))
+                                }
+                                true
+                            } else false
+                        }
+                        OniShortcuts.TogglePeek.matches(keyEvent) -> {
+                            if (state.uiState.editorData != null) {
+                                onEvent(AppEvent.Editor.SetPeeking(!state.uiState.isPeeking))
+                                true
+                            } else false
+                        }
+                        else -> false
+                    }
+                }
+        ) {
             Scaffold(
                 topBar = {
-                    OniTranslatorTopBar(state = state, onEvent = onEvent, scrollBehavior = scrollBehavior)
+                    OniTranslatorTopBar(
+                        state = state,
+                        onEvent = onEvent,
+                        scrollBehavior = scrollBehavior,
+                        searchFocusRequester = searchFocusRequester,
+                        onSearchFocusChange = { isSearchFocused = it },
+                    )
                 },
                 bottomBar = {
                     OniTranslatorBottomBar(state = state)
@@ -126,6 +234,7 @@ fun OniTranslatorApp(
                         onConvert = onEditorConvert,
                         terms = state.glossaryTerms,
                         brigetteDesk = state.uiState.brigetteDesk,
+                        isPeeking = state.uiState.isPeeking,
                         geminiModel = state.configs.geminiModel,
                         sessionStats = state.geminiSessionStats,
                     )
@@ -190,6 +299,11 @@ private fun M3DialogHost(
                 totalCount = dialogState.totalCount,
                 onDismissRequest = { onEvent(AppEvent.Ui.DismissDialog) },
                 onConfirm = onJumpToIndex,
+            )
+
+        is OniDialogState.ShortcutsDialog ->
+            ShortcutsDialog(
+                onDismissRequest = { onEvent(AppEvent.Ui.DismissDialog) },
             )
 
         is OniDialogState.DebugSaveDialog ->

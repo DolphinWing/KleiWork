@@ -59,6 +59,7 @@ import dolphin.desktop.apps.onitranslator.app.AppEvent
 import dolphin.desktop.apps.onitranslator.generated.resources.Res
 import dolphin.desktop.apps.onitranslator.generated.resources.button_refresh
 import dolphin.desktop.apps.onitranslator.generated.resources.button_search
+import dolphin.desktop.apps.onitranslator.generated.resources.button_search_all
 import dolphin.desktop.apps.onitranslator.generated.resources.content_description_tag_sensor_warning
 import dolphin.desktop.apps.onitranslator.generated.resources.empty_list_message
 import dolphin.desktop.apps.onitranslator.generated.resources.empty_list_title
@@ -155,21 +156,12 @@ fun EntryBrowser(
                                     Text(stringResource(Res.string.button_refresh))
                                 }
 
-                                if (state.filterMode == EntryFilterMode.Pending) {
+                                if (state.filterMode != EntryFilterMode.All) {
                                     ElevatedButton(
                                         onClick = { onEvent(AppEvent.Browser.FilterChange(EntryFilterMode.All)) },
                                         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp)
                                     ) {
-                                        Text(stringResource(Res.string.filter_all))
-                                    }
-                                } else {
-                                    ElevatedButton(
-                                        onClick = { onEvent(AppEvent.Search.ActiveChange(true)) },
-                                        contentPadding = PaddingValues(horizontal = 24.dp, vertical = 12.dp)
-                                    ) {
-                                        Icon(painterResource(Res.drawable.ic_search), contentDescription = null)
-                                        Spacer(modifier = Modifier.width(8.dp))
-                                        Text(stringResource(Res.string.button_search))
+                                        Text(stringResource(Res.string.button_search_all))
                                     }
                                 }
                             }

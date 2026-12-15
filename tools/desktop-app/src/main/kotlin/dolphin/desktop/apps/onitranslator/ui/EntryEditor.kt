@@ -150,6 +150,7 @@ fun EntryEditor(
     onConvert: (String) -> String = { it },
     terms: List<GlossaryTerm> = emptyList(),
     brigetteDesk: BrigetteDeskState = BrigetteDeskState(),
+    isPeeking: Boolean = false,
     geminiModel: String = "",
     sessionStats: GeminiSessionStats = GeminiSessionStats(),
 ) {
@@ -164,7 +165,7 @@ fun EntryEditor(
         }
     } else {
         key(entry) { // reset all states
-            EntryEditorSection(entry, onEvent, onConvert, modifier, terms, brigetteDesk, geminiModel, sessionStats)
+            EntryEditorSection(entry, onEvent, onConvert, modifier, terms, brigetteDesk, isPeeking, geminiModel, sessionStats)
         }
     }
 }
@@ -214,6 +215,7 @@ private fun EntryEditorSection(
     modifier: Modifier = Modifier,
     terms: List<GlossaryTerm> = emptyList(),
     brigetteDesk: BrigetteDeskState = BrigetteDeskState(),
+    isPeeking: Boolean = false,
     geminiModel: String = "",
     sessionStats: GeminiSessionStats = GeminiSessionStats(),
 ) {
@@ -223,7 +225,6 @@ private fun EntryEditorSection(
     var showOldSource by remember { mutableStateOf(true) }
     var showRefs by remember { mutableStateOf(false) }
     var showPoSave by remember { mutableStateOf(false) }
-    var isPeeking by remember { mutableStateOf(false) }
     var hoveredSpanRange by remember { mutableStateOf<IntRange?>(null) }
     val isChanged = editedText != (entry.target.str.trim())
     val clipboard = LocalClipboard.current
@@ -348,7 +349,7 @@ private fun EntryEditorSection(
         backupText = null
         undoCanonicalState = null
         showOldSource = true
-        isPeeking = false
+        onEvent(AppEvent.Editor.SetPeeking(false))
         hoveredSpanRange = null
     }
 
@@ -388,7 +389,7 @@ private fun EntryEditorSection(
                                 onCopyToClipboard = { onEvent(AppEvent.Ui.CopyToClipboard(it)) },
                                 onReplace = { editedText = onConvert(it) },
                                 onBrigetteRequest = {
-                                    isPeeking = false
+                                    onEvent(AppEvent.Editor.SetPeeking(false))
                                     onEvent(AppEvent.Brigette.Open(entry))
                                 },
                                 sourceHighlights = sourceHighlights,
@@ -519,10 +520,7 @@ private fun EntryEditorSection(
                     onShowPoSaveChange = { showPoSave = it },
                     isPeeking = isPeeking,
                     onPeekingChange = { nextPeeking ->
-                        if (nextPeeking && brigetteDesk.visible) {
-                            onEvent(AppEvent.Brigette.Dismiss)
-                        }
-                        isPeeking = nextPeeking
+                        onEvent(AppEvent.Editor.SetPeeking(nextPeeking))
                     },
                     backupText = backupText,
                     onEditedTextChange = { editedText = it },
@@ -541,7 +539,7 @@ private fun EntryEditorSection(
             text = editedText,
             emotion = emotion,
             diagnostic = liveDiagnostic,
-            onDismiss = { isPeeking = false },
+            onDismiss = { onEvent(AppEvent.Editor.SetPeeking(false)) },
             modifier = Modifier.align(Alignment.CenterEnd)
         )
 

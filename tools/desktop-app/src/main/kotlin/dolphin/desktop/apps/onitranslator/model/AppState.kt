@@ -37,6 +37,7 @@ data class UiState(
     // Determines which overlay or dialog is currently active
     val dialogState: OniDialogState? = null,
     val brigetteDesk: BrigetteDeskState = BrigetteDeskState(),
+    val isPeeking: Boolean = false,
     val geminiModelsState: GeminiModelsState = GeminiModelsState(),
     val windowPosition: WindowPosition = WindowPosition.PlatformDefault,
     val windowSize: DpSize = WindowConfig().toDpSize(),
@@ -127,5 +128,6 @@ sealed interface OniDialogState {
     data class LogWindow(val logs: List<LogEntry>) : OniDialogState
     data class JumpDialog(val totalCount: Int) : OniDialogState
     data class ExitConfirmDialog(val changedCount: Int) : OniDialogState
+    object ShortcutsDialog : OniDialogState
 }
 

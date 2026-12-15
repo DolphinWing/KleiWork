@@ -177,4 +177,20 @@
     <string name="content_description_clear">Clear</string>
     <string name="content_description_more_actions">More actions</string>
     <string name="content_description_open_file_chooser">Open File Chooser</string>
+    <!-- Shortcuts -->
+    <string name="menu_keyboard_shortcuts">Keyboard Shortcuts</string>
+    <string name="shortcuts_dialog_title">Keyboard Shortcuts</string>
+    <string name="shortcuts_group_global">Global &amp; File</string>
+    <string name="shortcuts_group_browser">Browser Navigation</string>
+    <string name="shortcuts_group_editor">Editor &amp; Assistants</string>
+    <string name="shortcut_search_focus">Focus search bar</string>
+    <string name="shortcut_escape">Dismiss overlay or clear search</string>
+    <string name="shortcut_save_draft">Save draft</string>
+    <string name="shortcut_save_file">Save strings.po</string>
+    <string name="shortcut_jump_to_index">Jump to entry</string>
+    <string name="shortcut_open_shortcuts">Show keyboard shortcuts</string>
+    <string name="shortcut_nav_prev_next">Previous / Next entry</string>
+    <string name="shortcut_toggle_brigette">Toggle BrigetteDesk</string>
+    <string name="shortcut_toggle_peek">Toggle NisbetPeek</string>
+    <string name="button_search_all">Search All</string>
 </resources>
