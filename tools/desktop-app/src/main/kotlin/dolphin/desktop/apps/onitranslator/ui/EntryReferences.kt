@@ -47,6 +47,7 @@ import dolphin.desktop.apps.onitranslator.generated.resources.tooltip_toggle_tra
 import dolphin.desktop.apps.onitranslator.generated.resources.tooltip_use_this_text
 import dolphin.desktop.apps.onitranslator.model.EditorData
 import dolphin.desktop.apps.onitranslator.model.EntryTagType
+import dolphin.desktop.apps.onitranslator.model.OniShortcuts
 import dolphin.desktop.apps.onitranslator.theme.OniTranslatorTheme
 import dolphin.desktop.apps.onitranslator.widget.TooltipIconButton
 import org.jetbrains.compose.resources.painterResource
@@ -201,6 +202,7 @@ internal fun ReferenceView(
                 TooltipIconButton(
                     painter = painterResource(Res.drawable.ic_auto_awesome),
                     tooltip = stringResource(Res.string.tooltip_brigette_translate),
+                    shortcut = OniShortcuts.ToggleBrigette.badgeLabel,
                     onClick = listener,
                 )
             }

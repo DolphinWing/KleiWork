@@ -69,6 +69,7 @@ import dolphin.desktop.apps.onitranslator.model.EntryTagType
 import dolphin.desktop.apps.onitranslator.model.GeminiSessionStats
 import dolphin.desktop.apps.onitranslator.model.GlossarySensor
 import dolphin.desktop.apps.onitranslator.model.GlossaryTerm
+import dolphin.desktop.apps.onitranslator.model.OniShortcuts
 import dolphin.desktop.apps.onitranslator.model.PoEntry
 import dolphin.desktop.apps.onitranslator.model.TagDiagnostic
 import dolphin.desktop.apps.onitranslator.model.TagIssueType
@@ -635,6 +636,7 @@ private fun EditorActionRow(
                 TooltipIconButton(
                     painter = painterResource(if (isPeeking) Res.drawable.ic_visibility_off else Res.drawable.ic_visibility),
                     tooltip = if (isPeeking) stringResource(Res.string.tooltip_peek_close) else stringResource(Res.string.tooltip_peek_open),
+                    shortcut = OniShortcuts.TogglePeek.badgeLabel,
                     position = TooltipAnchorPosition.Above,
                     onClick = { onPeekingChange(!isPeeking) }
                 )
