@@ -43398,7 +43398,7 @@ msgstr "體溫"
 #. STRINGS.CREATURES.STATS.CRITTERTEMPERATURE.TOOLTIP
 msgctxt "STRINGS.CREATURES.STATS.CRITTERTEMPERATURE.TOOLTIP"
 msgid "This critter's comfortable <style=\"KKeyword\">Body Temperature</style> range is between <b>{0}</b> and <b>{1}</b>\n\nIts livable <style=\"KKeyword\">External Temperature</style> range is between <b>{2}</b> and <b>{3}</b>"
-msgstr "這隻小動物的舒適<style=\"KKeyword\">體溫</style>範圍在 <b>{0}</b> 至 <b>{1}</b> 之間\n牠適合居住在<style=\"KKeyword\">外部溫度</style>範圍介於 <b>{2}</b> 和 <b>{3}</b> 之間"
+msgstr "這隻小動物的舒適<style=\"KKeyword\">體溫</style>範圍在 <b>{0}</b> 至 <b>{1}</b> 之間\n\n牠適合居住在<style=\"KKeyword\">外部溫度</style>範圍介於 <b>{2}</b> 和 <b>{3}</b> 之間"
 
 #. STRINGS.CREATURES.STATS.DOMESTICATION.NAME
 msgctxt "STRINGS.CREATURES.STATS.DOMESTICATION.NAME"
@@ -75458,12 +75458,12 @@ msgstr "Revers\nInver\nErr\nFlipp\nUpsid\nBottom\nRetr\nContr\nJumbel\nDiscor\nA
 #. STRINGS.NAMEGEN.WORLD.ROOTS.FOREST
 msgctxt "STRINGS.NAMEGEN.WORLD.ROOTS.FOREST"
 msgid "Veget\nLeaf\nWood\nTopiar\nTimber\nShrub\nHerb\nGrow\nVerd\nSylv\nAbund\nArbor\nTwig\nCanop\nPerenn\nLush\nRoot\nSap\nCultiv\nBark\n"
-msgstr "Leaf\nWood\nTopiar\nTimber\nShrub\nHerb\nGrow\nVerd\nSylv\nAbund\nArbor\nTwig\nCanop\nPerenn\nLush\nRoot\nSap\nCultiv\nBark\n"
+msgstr "Veget\nLeaf\nWood\nTopiar\nTimber\nShrub\nHerb\nGrow\nVerd\nSylv\nAbund\nArbor\nTwig\nCanop\nPerenn\nLush\nRoot\nSap\nCultiv\nBark\n"
 
 #. STRINGS.NAMEGEN.WORLD.ROOTS.GENERIC
 msgctxt "STRINGS.NAMEGEN.WORLD.ROOTS.GENERIC"
 msgid "Sol\nLun\nOrb\nCosm\nGlob\nStar\nZolt\nTakar\nBeep\nBoop\nZap\nZow\nGrav\nAb\nAd\nAr\nAshk\nBan\nBubbl\nBurt\nCamil\nCatal\nDevon\nEll\nFrank\nGoss\nHar\nHass\nJean\nJosh\nLeir\nLia\nLind\nMav\nMar\nMax\nMeep\nMim\nNail\nNik\nNis\nOtt\nRen\nRow\nRub\nStink\nTrav\nTurn\nJorg\nPei\nStev\nQui\nAmar\nFreyj\nGizm\nEdw\nChip\n"
-msgstr "Sol\nLun\nOrb\nCosm\nGlob\nStar\nZolt\nTakar\nBeep\nBoop\nZap\nZow\nGrav\nAb\nAd\nAr\nAshk\nBan\nBubbl\nBurt\nCamil\nCatal\nDevon\nEll\nFrank\nGoss\nHar\nHass\nJean\nJosh\nLeir\nLia\nLind\nMav\nMar\nMax\nMeep\nMim\nNail\nNik\nNis\nOtt\nRen\nRow\nRub\nStink\nTrav\nTurn\n"
+msgstr "Sol\nLun\nOrb\nCosm\nGlob\nStar\nZolt\nTakar\nBeep\nBoop\nZap\nZow\nGrav\nAb\nAd\nAr\nAshk\nBan\nBubbl\nBurt\nCamil\nCatal\nDevon\nEll\nFrank\nGoss\nHar\nHass\nJean\nJosh\nLeir\nLia\nLind\nMav\nMar\nMax\nMeep\nMim\nNail\nNik\nNis\nOtt\nRen\nRow\nRub\nStink\nTrav\nTurn\nJorg\nPei\nStev\nQui\nAmar\nFreyj\nGizm\nEdw\nChip\n"
 
 #. STRINGS.NAMEGEN.WORLD.ROOTS.MAGMA
 msgctxt "STRINGS.NAMEGEN.WORLD.ROOTS.MAGMA"
@@ -89183,7 +89183,7 @@ msgstr "<b>必要的 DLC：</b>"
 #. STRINGS.UI.FRONTEND.MODS.CONTENT_FAILURE.NO_CONTENT
 msgctxt "STRINGS.UI.FRONTEND.MODS.CONTENT_FAILURE.NO_CONTENT"
 msgid " - <b>No compatible mod found</b>"
-msgstr " －<b>沒有發現相容的模組</i></b>"
+msgstr " －<b>沒有發現相容的模組</b>"
 
 #. STRINGS.UI.FRONTEND.MODS.CONTENT_FAILURE.NO_CONTENT_TOOLTIP
 msgctxt "STRINGS.UI.FRONTEND.MODS.CONTENT_FAILURE.NO_CONTENT_TOOLTIP"
